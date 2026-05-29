@@ -1,47 +1,26 @@
-# AI 对话风格评估与记忆增强 Prompt 系统
+# AI Dialogue Style Evaluation & Memory-Augmented Prompting
 
-> 面向 AI 实习求职的公开作品集项目：把“AI 回复像不像真人/像不像某个人”这个主观问题，拆成可复现的数据清洗、对照评估、记忆增强 Prompt 和误差分析流程。
+> A reproducible LLM application project for evaluating and improving short-message dialogue style with sanitized replay cases, memory-card prompting, hard negatives, and interactive reports.
 
-[项目级 HTML 介绍（HR + 开发者友好）](docs/project-overview.html)
+[Project overview HTML](docs/project-overview.html)
 
-## 给 HR 的 30 秒解释
+## Overview
 
-我做的不是一个简单聊天机器人，而是一个 **LLM 对话效果评估系统**。它展示了我如何：
+This project explores a practical question in LLM applications:
 
-- 把原始聊天场景整理成可测试样本；
-- 设计多版本 Prompt / Memory 对照实验；
-- 分析模型为什么会“太客服”“太任务化”“不像真人”；
-- 把失败案例转成 hard negatives，继续做下一轮 smoke test；
-- 用 HTML 报告把复杂实验结果讲清楚。
+> How can we evaluate whether an AI-generated short message is context-aware, relationship-aware, and close to a target communication style?
 
-这个公开仓库只包含 **脱敏/合成样例** 和演示脚本，不包含真实微信数据、API key 或个人隐私。
+Instead of judging a single chatbot output by feeling, the project builds a small evaluation workflow:
 
----
+1. convert dialogue situations into replay cases;
+2. compare baseline and memory-augmented replies;
+3. represent context with structured memory cards;
+4. identify failure patterns such as overly formal, overly task-like, or context-missing replies;
+5. turn failures into hard negatives for the next prompt iteration.
 
-# LLM Personal Dialogue Style Evaluation & Memory-Augmented Prompting
+This public repository is a sanitized package. It contains demo data and scripts only, not private chat exports.
 
-> A portfolio-ready AI internship project: turning the subjective question “Does this AI reply sound like me?” into a reproducible data, evaluation, and memory-augmented prompting workflow.
-
-[中文/HR-friendly project overview](docs/project-overview.html)
-
-## One-line summary
-
-This project explores how to evaluate and improve a personal dialogue-style LLM assistant using privacy-preserving chat samples, replay evaluation, memory cards, hard negatives, and interactive HTML reports.
-
-## Why this project matters
-
-Most chatbots can produce plausible replies, but they often fail at:
-
-- keeping the right relationship tone;
-- remembering task history;
-- using grounded facts instead of guessing;
-- replying like a real person in short WeChat-style contexts.
-
-I built a small but complete experimental pipeline to make these issues measurable and iteratively improvable.
-
-## What is included in this public repo
-
-This repository is a **sanitized public package**. It does not include private WeChat exports or real personal conversations.
+## Repository structure
 
 ```text
 .
@@ -49,7 +28,7 @@ This repository is a **sanitized public package**. It does not include private W
 ├─ index.html                         # project-level HTML overview
 ├─ docs/
 │  ├─ project-overview.md             # source for the HTML overview
-│  └─ project-overview.html           # HR + developer friendly case study
+│  └─ project-overview.html           # readable project case study
 ├─ examples/
 │  ├─ sanitized_replay_cases.jsonl    # fake/redacted replay cases
 │  ├─ memory_cards_sample.json        # sample memory card schema
@@ -59,35 +38,59 @@ This repository is a **sanitized public package**. It does not include private W
    └─ build_memory_pack.py            # demo memory-card builder
 ```
 
-## Key capabilities demonstrated
+## Core ideas
 
-- **Data cleaning & trustworthiness**: speaker mapping bug detection and corrected replay evaluation.
-- **LLM evaluation design**: A/B/C/G/H-style comparisons instead of judging by a single cherry-picked demo.
-- **Memory/RAG thinking**: PersonCard, TaskThread, FactCard, SelfState, DeliverableCache, and FactGate.
-- **Error analysis**: identifying when memory helps and when it makes a model too task-oriented.
-- **Product communication**: interactive HTML reports for non-technical readers.
+### Replay evaluation
 
-## Resume-ready description
+A dialogue-style model should not be evaluated only by one cherry-picked example. This project uses replay-style cases: each case contains a context, a reference-style reply, a baseline reply, and a memory-augmented reply.
 
-**AI Dialogue Style Evaluation & Memory-Augmented Prompting System**
+### Memory-card prompting
 
-- Built a privacy-preserving LLM evaluation pipeline for personal dialogue-style replay, including data cleaning, speaker mapping correction, multi-version prompt comparison, and interactive HTML reporting.
-- Designed memory-card abstractions such as `PersonCard`, `TaskThread`, `FactCard`, `SelfState`, and `DeliverableCache` to test how structured memory affects short-message generation.
-- Converted failed model outputs into hard negatives and smoke-test requests, showing an iterative workflow for diagnosing “too formal”, “too task-like”, and “not human-like” LLM replies.
+The project represents contextual knowledge as cards:
 
-## Reproduce the public demo
+- `PersonCard`: relationship tone and joke threshold;
+- `TaskThread`: what has already been agreed, done, or blocked;
+- `FactCard`: grounded values, files, or domain facts;
+- `SelfState`: current availability or constraints when provided;
+- `DeliverableCache`: ready-to-send text or files;
+- `FactGate`: a rule that prevents unsupported numbers, files, or deliverables.
+
+### Hard negatives
+
+When a model reply is plausible but wrong in style, it becomes a hard negative. For example, if a casual tease becomes a task-management reply, the next prompt iteration explicitly says not to do that.
+
+## Demo
+
+Run the evaluator on sanitized examples:
 
 ```bash
 python scripts/evaluate_replies.py examples/sanitized_replay_cases.jsonl
+```
+
+Build demo memory packs:
+
+```bash
 python scripts/build_memory_pack.py examples/sanitized_replay_cases.jsonl
 ```
 
-The demo scripts intentionally use small sanitized examples and simple heuristics so reviewers can understand the method without access to private data.
+The scripts intentionally use small examples and simple heuristics so the workflow is easy to inspect.
+
+## What this project demonstrates
+
+- LLM evaluation workflow design;
+- prompt and memory architecture thinking;
+- privacy-aware data packaging;
+- failure analysis and iteration;
+- readable technical reporting.
 
 ## Privacy boundary
 
-The original working project used private local data. This public package excludes raw chat exports, personal identifiers, API keys, full private reports, and large generated caches.
+The original local work used private data. This public package excludes:
 
-## Suggested portfolio pitch
+- raw chat exports;
+- personal names and identifiers;
+- API keys and environment files;
+- full private evaluation reports;
+- large generated caches and archives.
 
-> I built an LLM dialogue-style evaluation project that turns “whether an AI reply sounds like a real person” into a measurable workflow. I cleaned noisy chat data, corrected speaker mapping issues, designed multi-version replay evaluations, built memory-card prompts, and used failure cases to generate hard negatives for the next iteration.
+Only sanitized or synthetic examples are included.
