@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+*.key
+*secret*
+*token*
+
+# private/raw data
+/data/
+/data_private/
+/raw/
+/_archive/
+/logs/
+/run/
+*.db
+*.sqlite
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.pdf
+
+# allow public examples
+!examples/*.json
+!examples/*.jsonl
+
+# generated/caches
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+
+# local IDE
+.vscode/
+.idea/

@@ -1,0 +1,2 @@
+{"case_id": "demo-002-quick-tease", "bad_reply": "Please send me the requirements and I will handle it.", "why_bad": "turns a casual tease into task completion", "better_rule": "keep it short and relational"}
+{"case_id": "demo-004-memory-compressed", "bad_reply": "Can you send the original screenshot again?", "why_bad": "forgets already-known task state", "better_rule": "acknowledge already extracted/processed state"}

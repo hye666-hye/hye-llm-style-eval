@@ -1,0 +1,11 @@
+{
+  "schema_version": "public-demo-0.1",
+  "cards": {
+    "PersonCard": "relationship tone and joke threshold",
+    "TaskThread": "agreed/completed task state",
+    "FactCard": "grounded facts allowed in replies",
+    "SelfState": "current availability when provided",
+    "DeliverableCache": "ready-to-send files or text",
+    "FactGate": "no numbers/files unless grounded"
+  }
+}
