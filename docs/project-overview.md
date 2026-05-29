@@ -1,4 +1,4 @@
----
+﻿---
 title: AI Dialogue Style Evaluation
 subtitle: Project overview
 lang: en
@@ -9,7 +9,7 @@ lang: en
   {
     "label": "Copy project summary",
     "primary": true,
-    "copy": "A reproducible LLM application project for evaluating short-message dialogue style with sanitized replay cases, structured memory cards, hard negatives, and interactive reports."
+    "copy": "AI Dialogue Style Evaluation is a reproducible LLM application project for testing short-message reply style with replay cases, structured memory packs, hard negatives, and privacy-aware reports."
   },
   {
     "label": "Copy demo command",
@@ -24,11 +24,11 @@ lang: en
   "span": 12,
   "kicker": "LLM application project",
   "title": "AI Dialogue Style Evaluation & Memory-Augmented Prompting",
-  "body": "This project explores how to evaluate and improve short-message LLM replies using replay cases, structured memory cards, hard negatives, and readable reports. The public version contains only sanitized examples and demo scripts.",
+  "body": "This project builds an evaluation-and-iteration loop for short-message LLM replies. It uses sanitized replay cases, explicit memory cards, fact gates, hard negatives, and readable reports to diagnose whether a generated reply is grounded, context-aware, and stylistically close to the target rhythm.",
   "tags": [
     "LLM evaluation",
     "Prompt engineering",
-    "Memory cards",
+    "Memory packs",
     "Hard negatives",
     "Privacy-aware demo"
   ]
@@ -39,27 +39,27 @@ lang: en
 {
   "id": "metrics",
   "span": 12,
-  "title": "Project components",
+  "title": "The project is organized as a reproducible evaluation loop",
   "items": [
     {
       "label": "Replay cases",
       "value": "JSONL",
-      "note": "context + reference + candidate replies"
+      "note": "context + reference + generated replies"
     },
     {
       "label": "Memory cards",
-      "value": "5 types",
-      "note": "person, task, fact, self, deliverable"
+      "value": "6 types",
+      "note": "person, task, fact, self, deliverable, gate"
     },
     {
       "label": "Evaluator",
       "value": "Python",
-      "note": "simple inspectable heuristics"
+      "note": "small inspectable demo scripts"
     },
     {
       "label": "Hard negatives",
       "value": "sampled",
-      "note": "turn plausible failures into rules"
+      "note": "failure cases become rules"
     },
     {
       "label": "Public data",
@@ -67,9 +67,9 @@ lang: en
       "note": "no private chat data"
     },
     {
-      "label": "Overview",
+      "label": "Report",
       "value": "HTML",
-      "note": "readable project case study"
+      "note": "readable project overview"
     }
   ]
 }
@@ -80,7 +80,7 @@ lang: en
   "id": "position",
   "span": 12,
   "variant": "quote",
-  "quote": "The project is about building an evaluation loop, not just showing a chatbot demo.",
+  "quote": "The core artifact is the loop: cases → replies → scores → failures → prompt and memory revision.",
   "attribution": "project principle"
 }
 ~~~
@@ -89,14 +89,14 @@ lang: en
 {
   "id": "workflow",
   "span": 7,
-  "title": "Workflow",
+  "title": "Workflow: turn dialogue failures into prompt and memory updates",
   "nodes": [
     {
       "label": "1. Prepare replay cases",
       "note": "sanitized dialogue situations"
     },
     {
-      "label": "2. Generate or compare replies",
+      "label": "2. Generate replies",
       "note": "baseline vs memory-augmented"
     },
     {
@@ -104,16 +104,16 @@ lang: en
       "note": "similarity, length, mode fit"
     },
     {
-      "label": "4. Diagnose failure modes",
-      "note": "too formal, too task-like, missing memory"
+      "label": "4. Diagnose failures",
+      "note": "too formal, too task-like, missing context"
     },
     {
-      "label": "5. Build memory cards",
-      "note": "relationship, task, facts, state, deliverables"
+      "label": "5. Update memory pack",
+      "note": "facts, task state, deliverables, relationship rhythm"
     },
     {
-      "label": "6. Create hard negatives",
-      "note": "convert failures into next-iteration rules"
+      "label": "6. Add hard negatives",
+      "note": "block plausible but wrong next-step behavior"
     }
   ]
 }
@@ -123,7 +123,7 @@ lang: en
 {
   "id": "cards",
   "span": 12,
-  "title": "Memory-card design",
+  "title": "Memory-card design separates relationship rhythm, facts, and task state",
   "search": true,
   "sortable": true,
   "columns": [
@@ -146,33 +146,33 @@ lang: en
   "rows": [
     {
       "card": "PersonCard",
-      "purpose": "Captures relationship tone, familiarity, and joke threshold.",
-      "example": "close collaborator; short teasing allowed"
+      "purpose": "Relationship tone, familiarity, and joke threshold.",
+      "example": "short teasing allowed"
     },
     {
       "card": "TaskThread",
-      "purpose": "Stores what has already been discussed, agreed, or completed.",
-      "example": "draft already sent; do not ask again"
+      "purpose": "What has already been discussed, agreed, completed, or blocked.",
+      "example": "draft already sent"
     },
     {
       "card": "FactCard",
-      "purpose": "Stores grounded facts allowed in the reply.",
+      "purpose": "Grounded facts that can be safely used in the reply.",
       "example": "confirmed_word_count=1600"
     },
     {
       "card": "SelfState",
-      "purpose": "Stores current availability or constraints when explicitly provided.",
+      "purpose": "Current availability or constraints when explicitly provided.",
       "example": "cannot take photos now"
     },
     {
       "card": "DeliverableCache",
-      "purpose": "Stores ready-to-send text or file identifiers.",
+      "purpose": "Ready-to-send text or file references.",
       "example": "relay template ready"
     },
     {
       "card": "FactGate",
-      "purpose": "Prevents unsupported numbers, files, or deliverables.",
-      "example": "no value unless it appears in FactCard"
+      "purpose": "Blocks unsupported numbers, files, or deliverable claims.",
+      "example": "use only allowed facts"
     }
   ]
 }
@@ -182,12 +182,12 @@ lang: en
 {
   "id": "files",
   "span": 12,
-  "title": "What is included in the public package",
+  "title": "Public package contents",
   "columns": [
     {
       "key": "path",
       "label": "Path",
-      "minWidth": "260px"
+      "minWidth": "280px"
     },
     {
       "key": "description",
@@ -198,7 +198,7 @@ lang: en
   "rows": [
     {
       "path": "examples/sanitized_replay_cases.jsonl",
-      "description": "Small synthetic/redacted replay cases for demonstrating the workflow."
+      "description": "Synthetic/redacted replay cases for demonstrating the workflow."
     },
     {
       "path": "examples/memory_cards_sample.json",
@@ -206,11 +206,11 @@ lang: en
     },
     {
       "path": "examples/hard_negatives_sample.jsonl",
-      "description": "Examples of plausible-but-wrong replies and their correction rules."
+      "description": "Plausible-but-wrong replies and their correction rules."
     },
     {
       "path": "scripts/evaluate_replies.py",
-      "description": "Tiny heuristic evaluator for demo cases."
+      "description": "Lightweight heuristic evaluator for demo cases."
     },
     {
       "path": "scripts/build_memory_pack.py",
@@ -224,7 +224,7 @@ lang: en
 {
   "id": "privacy",
   "span": 5,
-  "title": "Privacy boundary",
+  "title": "Privacy boundary is part of the project design",
   "columns": [
     {
       "title": "Included",
@@ -251,9 +251,10 @@ lang: en
       "title": "Can be extended",
       "tone": "warning",
       "items": [
-        "more synthetic cases",
-        "live demo backend",
-        "full evaluation dashboard"
+        "larger synthetic set",
+        "web replay UI",
+        "rubric evaluator",
+        "controlled ablations"
       ]
     }
   ]
@@ -262,10 +263,9 @@ lang: en
 
 ~~~promptEditor
 {
-  "id": "pitch",
+  "id": "summary",
   "span": 7,
   "title": "Short project description",
-  "prompt": "This project builds a small evaluation loop for LLM short-message style. It uses sanitized replay cases, compares baseline and memory-augmented replies, represents context with memory cards, and turns failure cases into hard negatives for the next prompt iteration."
+  "prompt": "This project builds a reproducible evaluation loop for LLM short-message reply style. It uses sanitized replay cases, compares baseline and memory-augmented replies, represents context with explicit memory cards, and turns failure cases into hard negatives for the next prompt iteration."
 }
 ~~~
-

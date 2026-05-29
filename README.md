@@ -1,65 +1,56 @@
-# AI Dialogue Style Evaluation & Memory-Augmented Prompting
+﻿# AI Dialogue Style Evaluation & Memory-Augmented Prompting
 
-> A reproducible LLM application project for evaluating and improving short-message dialogue style with sanitized replay cases, memory-card prompting, hard negatives, and interactive reports.
+> A reproducible LLM application project for evaluating short-message reply style with replay cases, structured memory packs, hard-negative analysis, and privacy-aware reports.
 
-[Project overview HTML](docs/project-overview.html)
+- Project page: [index.html](index.html)
+- Detailed overview: [docs/project-overview.html](docs/project-overview.html)
 
-## Overview
+## Project overview
 
-This project explores a practical question in LLM applications:
+This project studies a practical LLM application problem:
 
-> How can we evaluate whether an AI-generated short message is context-aware, relationship-aware, and close to a target communication style?
+> Given a dialogue context, how can an AI system generate a short reply that stays grounded, matches the relationship rhythm, and avoids over-explaining or inventing task progress?
 
-Instead of judging a single chatbot output by feeling, the project builds a small evaluation workflow:
+The project is organized as an evaluation-and-iteration loop rather than a single chatbot demo. It converts dialogue situations into replay cases, compares baseline and memory-augmented replies, records failure modes, and feeds those failures back into prompt and memory-pack revisions.
 
-1. convert dialogue situations into replay cases;
-2. compare baseline and memory-augmented replies;
-3. represent context with structured memory cards;
-4. identify failure patterns such as overly formal, overly task-like, or context-missing replies;
-5. turn failures into hard negatives for the next prompt iteration.
+## Approach
 
-This public repository is a sanitized package. It contains demo data and scripts only, not private chat exports.
+1. **Replay cases**: each case describes a sanitized dialogue situation, a reference-style reply, and generated replies to compare.
+2. **Memory packs**: context is represented with explicit cards instead of hidden long-chat history.
+3. **Fact gating**: factual claims, file names, numbers, and deliverables must come from allowed memory fields.
+4. **Style diagnosis**: replies are checked for tone mismatch, excessive task completion, missing context, and unsupported claims.
+5. **Hard negatives**: plausible-but-wrong replies become negative examples for the next prompt iteration.
+
+## Memory-card schema
+
+The current memory design uses these card types:
+
+- `PersonCard`: relationship tone, familiarity, joke threshold, and preferred rhythm.
+- `TaskThread`: what has already been discussed, agreed, completed, or blocked.
+- `FactCard`: grounded facts that can be safely used in a reply.
+- `SelfState`: current availability, constraints, or temporary state when explicitly provided.
+- `DeliverableCache`: ready-to-send text or file references.
+- `FactGate`: a rule layer that blocks unsupported numbers, file names, and deliverable claims.
 
 ## Repository structure
 
 ```text
 .
-├─ README.md
-├─ index.html                         # project-level HTML overview
-├─ docs/
-│  ├─ project-overview.md             # source for the HTML overview
-│  └─ project-overview.html           # readable project case study
-├─ examples/
-│  ├─ sanitized_replay_cases.jsonl    # fake/redacted replay cases
-│  ├─ memory_cards_sample.json        # sample memory card schema
-│  └─ hard_negatives_sample.jsonl     # sample hard negatives
-└─ scripts/
-   ├─ evaluate_replies.py             # lightweight heuristic evaluator
-   └─ build_memory_pack.py            # demo memory-card builder
+|-- README.md
+|-- index.html                         # project-level HTML overview
+|-- docs/
+|   |-- project-overview.md             # source for the HTML overview
+|   `-- project-overview.html           # rendered overview
+|-- examples/
+|   |-- sanitized_replay_cases.jsonl    # synthetic/redacted replay cases
+|   |-- memory_cards_sample.json        # sample memory-card schema
+|   `-- hard_negatives_sample.jsonl     # sample hard negatives
+`-- scripts/
+    |-- evaluate_replies.py             # lightweight heuristic evaluator
+    `-- build_memory_pack.py            # demo memory-pack builder
 ```
 
-## Core ideas
-
-### Replay evaluation
-
-A dialogue-style model should not be evaluated only by one cherry-picked example. This project uses replay-style cases: each case contains a context, a reference-style reply, a baseline reply, and a memory-augmented reply.
-
-### Memory-card prompting
-
-The project represents contextual knowledge as cards:
-
-- `PersonCard`: relationship tone and joke threshold;
-- `TaskThread`: what has already been agreed, done, or blocked;
-- `FactCard`: grounded values, files, or domain facts;
-- `SelfState`: current availability or constraints when provided;
-- `DeliverableCache`: ready-to-send text or files;
-- `FactGate`: a rule that prevents unsupported numbers, files, or deliverables.
-
-### Hard negatives
-
-When a model reply is plausible but wrong in style, it becomes a hard negative. For example, if a casual tease becomes a task-management reply, the next prompt iteration explicitly says not to do that.
-
-## Demo
+## Quick start
 
 Run the evaluator on sanitized examples:
 
@@ -73,24 +64,26 @@ Build demo memory packs:
 python scripts/build_memory_pack.py examples/sanitized_replay_cases.jsonl
 ```
 
-The scripts intentionally use small examples and simple heuristics so the workflow is easy to inspect.
+The scripts intentionally stay small and inspectable. They are meant to show the workflow structure, not to replace a full production evaluator.
 
-## What this project demonstrates
+## Current scope
 
-- LLM evaluation workflow design;
-- prompt and memory architecture thinking;
-- privacy-aware data packaging;
-- failure analysis and iteration;
-- readable technical reporting.
+This repository is a public, sanitized package of the project. It includes enough material to understand and run the evaluation loop:
 
-## Privacy boundary
+- synthetic or redacted replay cases;
+- sample memory-card data;
+- sample hard negatives;
+- small Python utilities;
+- a readable HTML overview.
 
-The original local work used private data. This public package excludes:
+It does **not** include raw private chat exports, API keys, local caches, full private reports, or personal identifiers.
 
-- raw chat exports;
-- personal names and identifiers;
-- API keys and environment files;
-- full private evaluation reports;
-- large generated caches and archives.
+## Extension directions
 
-Only sanitized or synthetic examples are included.
+Possible next steps include:
+
+- expanding the synthetic replay set;
+- adding a stronger rubric-based evaluator;
+- building a small web UI for replay comparison;
+- running controlled prompt/memory ablations;
+- separating style control, factual grounding, and task-progress control into clearer modules.
