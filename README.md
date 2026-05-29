@@ -4,6 +4,7 @@
 
 - Project page: [index.html](index.html)
 - Detailed overview: [docs/project-overview.html](docs/project-overview.html)
+- Attribution notes: [NOTICE.md](NOTICE.md)
 
 ## Project overview
 
@@ -37,17 +38,19 @@ The current memory design uses these card types:
 ```text
 .
 |-- README.md
-|-- index.html                         # project-level HTML overview
+|-- LICENSE
+|-- NOTICE.md                         # attribution and license notes
+|-- index.html                        # dependency-free project overview
 |-- docs/
-|   |-- project-overview.md             # source for the HTML overview
-|   `-- project-overview.html           # rendered overview
+|   |-- project-overview.md            # markdown overview
+|   `-- project-overview.html          # static HTML overview
 |-- examples/
-|   |-- sanitized_replay_cases.jsonl    # synthetic/redacted replay cases
-|   |-- memory_cards_sample.json        # sample memory-card schema
-|   `-- hard_negatives_sample.jsonl     # sample hard negatives
+|   |-- sanitized_replay_cases.jsonl   # synthetic/redacted replay cases
+|   |-- memory_cards_sample.json       # sample memory-card schema
+|   `-- hard_negatives_sample.jsonl    # sample hard negatives
 `-- scripts/
-    |-- evaluate_replies.py             # lightweight heuristic evaluator
-    `-- build_memory_pack.py            # demo memory-pack builder
+    |-- evaluate_replies.py            # lightweight heuristic evaluator
+    `-- build_memory_pack.py           # demo memory-pack builder
 ```
 
 ## Quick start
@@ -74,9 +77,9 @@ This repository is a public, sanitized package of the project. It includes enoug
 - sample memory-card data;
 - sample hard negatives;
 - small Python utilities;
-- a readable HTML overview.
+- a dependency-free HTML overview.
 
-It does **not** include raw private chat exports, API keys, local caches, full private reports, or personal identifiers.
+It does **not** include raw private chat exports, API keys, local caches, full private reports, personal identifiers, or vendored third-party source code.
 
 ## Extension directions
 
@@ -87,3 +90,9 @@ Possible next steps include:
 - building a small web UI for replay comparison;
 - running controlled prompt/memory ablations;
 - separating style control, factual grounding, and task-progress control into clearer modules.
+
+## License and attribution
+
+This repository is released under the MIT License. See [LICENSE](LICENSE).
+
+No third-party source code is intentionally vendored in this repository. The public HTML page is dependency-free and does not load external JavaScript, CSS, fonts, CDN assets, or icon libraries. See [NOTICE.md](NOTICE.md) for attribution and compliance notes.
